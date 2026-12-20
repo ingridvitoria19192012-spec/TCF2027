@@ -1,0 +1,61 @@
+
+*{box-sizing:border-box}
+:root{--purple:#7654d8;--deep:#38266f;--pink:#f4a8d2;--pale:#f6f0ff;--ink:#30264a}
+body{margin:0;background:linear-gradient(145deg,#eee7ff,#fff4fb);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:2px solid #e3d7ff;position:sticky;top:0;z-index:3}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#f8d8ed;display:grid;place-items:center;font-size:26px;border:2px solid #bd9cf5}
+.profile small{display:block;color:#75698d;font-size:12px}
+.wallet{background:#fff0bd;border-radius:22px;padding:8px 14px;color:#725014}
+main{max-width:650px;margin:0 auto;padding:18px 16px 28px}
+.screen{display:none}
+.screen.active{display:block}
+h1{font-size:34px;margin:0;color:var(--deep)}
+h2{font-size:25px;color:var(--deep);margin:18px 0 14px}
+h3{margin:0 0 5px}
+.welcome{text-align:center;padding:14px 0 18px}
+.welcome p{margin:3px;color:#75698d}
+.sparkle{color:#d69ad5;font-size:24px}
+.plaza{height:245px;border-radius:25px;position:relative;overflow:hidden;background:linear-gradient(#c6b6fa 0%,#e9c9ed 55%,#a8d6c1 56%,#b5e0c6 100%);border:3px solid white;box-shadow:0 7px 20px #6c4b9722}
+.plaza:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-72px;height:155px;background:#d8c5f1;border-radius:50%}
+.sun{position:absolute;right:25px;top:15px;font-size:35px}
+.tree{position:absolute;font-size:52px;bottom:66px}
+.t1{left:16px}.t2{right:20px}
+.fountain{position:absolute;left:24%;bottom:42px;font-size:68px;z-index:1}
+.car{position:absolute;right:22%;bottom:35px;font-size:47px;z-index:1}
+.player{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;line-height:1}
+.hair{font-size:28px;margin-bottom:-8px}
+.face{font-size:34px}
+.body{font-size:30px;margin-top:-5px}
+.feet{font-size:23px;margin-top:-4px}
+.plaza-label{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-weight:700;color:#5c4387;z-index:2;font-size:12px}
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+button{border:0;border-radius:14px;padding:12px 14px;background:#fff;color:var(--deep);font-weight:700;font-size:15px;box-shadow:0 3px 10px #503a751c;cursor:pointer}
+button:active{transform:scale(.98)}
+button.primary{background:linear-gradient(110deg,#7654d8,#a66de0);color:white;font-size:17px;grid-column:1/-1;padding:15px}
+.note{color:#776d8b;font-size:13px;line-height:1.5}
+.back{background:transparent;box-shadow:none;padding:6px 0;color:#7654d8}
+.world-card{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;margin:12px 0;background:white;box-shadow:0 4px 14px #503a7514}
+.world-card p{font-size:13px;color:#75698d;margin:0 0 12px}
+.world-card button{background:#7654d8;color:white;padding:9px 20px}
+.world-icon{font-size:40px;background:#f0e8ff;border-radius:16px;padding:12px}
+.numbers .world-icon{background:#e3f6ed}
+.challenge-head{display:flex;justify-content:space-between;color:#7654d8;font-weight:800;font-size:12px;letter-spacing:.06em;margin-top:12px}
+.answers{display:grid;gap:10px;margin:20px 0}
+.answers button{border:2px solid #e3d7ff;background:white;font-size:19px;padding:16px}
+.answers button.correct{border-color:#56aa7c;background:#e6f7ec}
+.answers button.wrong{border-color:#d68c9d;background:#fff0f2}
+.feedback{min-height:28px;font-weight:700;color:#4e8b68;margin:12px 0}
+.hidden{display:none!important}
+.result-icon{text-align:center;font-size:70px;margin-top:25px}
+.result{text-align:center}
+.result button{margin:6px}
+.shop-item{display:flex;align-items:center;gap:12px;padding:13px;background:white;border-radius:15px;margin:10px 0}
+.shop-item>span{font-size:30px}
+.shop-item div{flex:1}
+.shop-item small{display:block;color:#827795}
+.shop-item button{background:#7654d8;color:white}
+.mission{display:flex;justify-content:space-between;padding:16px;background:white;border-radius:14px;margin:10px 0}
+.rank{background:white;border-radius:15px;padding:20px 20px 20px 42px;line-height:2.5}
+footer{text-align:center;color:#9388a8;font-size:11px;padding:10px}
+@media(min-width:600px){main{padding-top:28px}.plaza{height:290px}.home-actions{grid-template-columns:repeat(3,1fr)}button.primary{grid-column:1/-1}}
