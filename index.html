@@ -1,0 +1,87 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#7654d8">
+<title>NeuroPlay — Protótipo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="profile">
+    <div class="avatar">👓</div>
+    <div><b>Meu avatar</b><small>Nível <span id="level">1</span> · <span id="xp">0</span> XP</small></div>
+  </div>
+  <div class="wallet">🪙 <b id="coins">20</b></div>
+</header>
+<main>
+<section id="home" class="screen active">
+<div class="welcome"><span class="sparkle">✦</span><h1>NeuroPlay</h1><p>Aprender também é jogar!</p></div>
+<div class="plaza">
+<div class="sun">☀️</div><div class="tree t1">🌳</div><div class="tree t2">🌳</div>
+<div class="fountain">⛲</div><div class="car">🚙</div>
+<div class="player"><div class="hair">🩷</div><div class="face">👧🏻</div><div class="body">🧥</div><div class="feet">👢</div></div>
+<div class="plaza-label">Praça Central</div>
+</div>
+<div class="home-actions">
+<button class="primary" onclick="showScreen('worlds')">▶ Jogar</button>
+<button onclick="showScreen('shop')">🛍️ Loja de skins</button>
+<button onclick="showScreen('missions')">📋 Missões</button>
+<button onclick="showScreen('ranking')">🏆 Ranking</button>
+</div>
+<p class="note">Escolha um mundo, complete desafios e ganhe moedas.</p>
+</section>
+
+<section id="worlds" class="screen">
+<button class="back" onclick="showScreen('home')">← Voltar</button>
+<h2>Escolha seu mundo</h2>
+<div class="world-card letters"><div class="world-icon">🔤</div><div><h3>Mundo das Letras</h3><p>Palavras, sílabas e leitura no seu ritmo.</p><button onclick="startChallenge('letters')">Entrar</button></div></div>
+<div class="world-card numbers"><div class="world-icon">🔢</div><div><h3>Mundo dos Números</h3><p>Contagem e desafios matemáticos.</p><button onclick="startChallenge('numbers')">Entrar</button></div></div>
+<p class="note">Sem pressa: você pode pensar antes de responder.</p>
+</section>
+
+<section id="challenge" class="screen">
+<button class="back" onclick="showScreen('worlds')">← Mundos</button>
+<div class="challenge-head"><span id="challenge-tag">DESAFIO</span><span id="progress">1/3</span></div>
+<h2 id="question">Vamos começar?</h2>
+<p id="instruction" class="note">Escolha uma resposta.</p>
+<div id="answers" class="answers"></div>
+<div id="feedback" class="feedback" aria-live="polite"></div>
+<button id="next" class="primary hidden" onclick="nextQuestion()">Próximo desafio →</button>
+</section>
+
+<section id="result" class="screen">
+<div class="result-icon">🌟</div><h2>Você conseguiu!</h2>
+<p id="result-text">Desafios concluídos.</p>
+<button class="primary" onclick="showScreen('worlds')">Escolher outro mundo</button>
+<button onclick="showScreen('home')">Voltar à praça</button>
+</section>
+
+<section id="shop" class="screen">
+<button class="back" onclick="showScreen('home')">← Voltar</button><h2>Loja de skins</h2>
+<p class="note">Use suas moedas para escolher um acessório.</p>
+<div class="shop-item"><span>🎀</span><div><b>Laço brilhante</b><small>10 moedas</small></div><button onclick="buyItem('Laço brilhante',10)">Comprar</button></div>
+<div class="shop-item"><span>🕶️</span><div><b>Óculos estilosos</b><small>15 moedas</small></div><button onclick="buyItem('Óculos estilosos',15)">Comprar</button></div>
+<div class="shop-item"><span>🎧</span><div><b>Fone colorido</b><small>12 moedas</small></div><button onclick="buyItem('Fone colorido',12)">Comprar</button></div>
+<div id="shop-message" class="feedback"></div>
+</section>
+
+<section id="missions" class="screen">
+<button class="back" onclick="showScreen('home')">← Voltar</button><h2>Missões</h2>
+<div class="mission">⭐ Complete um desafio <b id="mission-one">0/1</b></div>
+<div class="mission">🪙 Junte 30 moedas <b id="mission-two">0/30</b></div>
+<p class="note">Cada desafio concluído rende moedas e XP.</p>
+</section>
+
+<section id="ranking" class="screen">
+<button class="back" onclick="showScreen('home')">← Voltar</button><h2>Ranking de demonstração</h2>
+<p class="note">Este ranking é apenas local, para mostrar como pode funcionar.</p>
+<ol class="rank"><li>⭐ Alex — 120 pontos</li><li>🌟 Bia — 95 pontos</li><li>🎮 Você — <b id="rank-score">0</b> pontos</li></ol>
+</section>
+</main>
+<footer>NeuroPlay · Protótipo educativo 2D</footer>
+<script src="game.js"></script>
+</body>
+</html>
